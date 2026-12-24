@@ -54,6 +54,11 @@ test("fulfillment: shipping date and stock per TCIN", () => {
   assert.match(hub.deliveryText!, /^Shipping: arrives Thu, Nov 19$/);
 });
 
+test("fulfillment: a summary without a fulfillment block is unknown, so the search's in-stock stays", () => {
+  const f = parseTargetFulfillment({ data: { product_summaries: [{ tcin: "85978609" }] } });
+  assert.equal(f.has("85978609"), false);
+});
+
 test("pdp: variant tree flattened, child prices and rating", () => {
   const p = parseTargetPdp(fx("pdp-tshirt.json"));
   assert.equal(p.tcin, "94732708");

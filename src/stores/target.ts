@@ -136,7 +136,9 @@ export function parseTargetFulfillment(json: J): Map<string, TargetFulfillment> 
   const out = new Map<string, TargetFulfillment>();
   for (const s of json?.data?.product_summaries ?? []) {
     const tcin = String(s.tcin ?? s.fulfillment?.product_id ?? "");
-    const f = s.fulfillment ?? {};
+    // No fulfillment block (seen 2026-12-24 with a non-US exit: a bare {tcin}): unknown, not sold out.
+    if (!s.fulfillment) continue;
+    const f = s.fulfillment;
     const ship = f.shipping_options ?? {};
     const status: string = ship.availability_status ?? "";
     const svc = (ship.services ?? []).find((x: J) => x.is_base_shipping_method) ?? (ship.services ?? [])[0];

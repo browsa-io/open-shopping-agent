@@ -427,11 +427,20 @@ export function foreignCurrency(offers: Offer[]): string | undefined {
   return offers.find((o) => o.price.currency !== "USD")?.price.currency;
 }
 
+/** Amazon's notice (seen 2026-12-24 on the cart page) that automated access breaks its Conditions of Use. */
+export function isAmazonAgentNotice(text: string): boolean {
+  return /unauthorized AI agent violates Amazon's Conditions of Use/i.test(text);
+}
+
 async function gotoAmazon(ctx: StoreContext, url: string): Promise<void> {
   await preferUsd(ctx);
   await gotoRetry(ctx, url);
   await settleAmazon(ctx, url);
   await amazonPassBotCheck(ctx);
+  // A notice, not a check: this agent does not click through it, and a fresh address would not help.
+  if (/^Amazon\.com$/i.test((await ctx.page.title().catch(() => "")).trim()) && isAmazonAgentNotice(await ctx.page.locator("body").innerText({ timeout: 3000 }).catch(() => ""))) {
+    throw new Error("Amazon shows a notice that access by an automated agent is not allowed on this page. This agent does not click through it.");
+  }
   if (await ensureUsLocation(ctx)) await settleAmazon(ctx, url);
 }
 

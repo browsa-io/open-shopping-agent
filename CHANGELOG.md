@@ -7,6 +7,17 @@ versions follow [Semantic Versioning](https://semver.org/).
 No order has gone through Open Shopping Agent end to end yet. Placing orders, Buy without asking and
 order tracking are tested against fakes and saved store pages, not a live checkout.
 
+## [0.2.6] - 2026-12-24
+
+### Fixed
+
+- **Target no longer shows every offer as out of stock on a non-US address.** Target's stock answer can come back without any fulfillment data; that was read as sold out, so there was nothing to pick. It is now unknown, and the in-stock value from the search stays. Live: cart filled and stopped at sign-in for two queries.
+- **Amazon's agent notice is reported as what it is.** Amazon's cart page can show a notice that access by an automated agent is not allowed. This was reported as "cart page did not load". The agent now stops with a plain message and does not click through. Tested on a saved copy of the page; the new message was not seen in a live run.
+
+### Changed
+
+- README: a dated re-check of each store (24 Dec 2026).
+
 ## [0.2.5] - 2026-11-24
 
 ### Fixed

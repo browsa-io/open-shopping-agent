@@ -72,6 +72,14 @@ Measured 18 Nov 2026, one run per browser, on a test connection that the stores 
 | Target | cart filled, stopped at the $35 minimum and sign-in | no pick (every offer shown out of stock) | cart 1 of 2 items, checkout did not open | not run |
 | satechi.com (Shopify) | cart filled, stopped at guest checkout | cart filled, stopped at guest checkout | cart filled, stopped at guest checkout | cart filled, stopped at guest checkout |
 
+**Re-checked 24 Dec 2026** (two queries, on addresses the stores did not see as US homes; the table above was not re-run in full):
+
+- **Amazon:** search and prices work. On the cart page Amazon now can show a notice that access by an automated agent is not allowed. The agent stops there and says so; it does not click through. Seen on Phantom in 3 runs (a fourth failed at the cart another way); your Chrome, headless, filled the cart in one of two runs and met a bot check in the other.
+- **eBay:** refused at search (403) on a datacenter address and on your Chrome, headless.
+- **Target:** on Phantom, cart filled and stopped at sign-in after the 0.2.6 fix; your Chrome, headless, was stopped by the bot check at search.
+- **Walmart and Best Buy on Phantom:** cart filled, stopped at sign-in; both used a ZIP of their own, not the one asked for. Best Buy refused some product pages.
+- **Shopify (satechi.com):** cart filled, stopped at guest checkout, on both.
+
 Search, compare, carts, the approval gate, watches, the web app, CLI and MCP work on every browser. A connection the stores see as a US home address may get further on your Chrome; that was not measured.
 
 ### The bench on Phantom

@@ -17,13 +17,13 @@ const changelog = read("CHANGELOG.md");
 
 test("the changelog covers every version on npm, newest first, with a date", () => {
   const heads = [...changelog.matchAll(/^## \[([^\]]+)\] - (\d{4}-\d{2}-\d{2})$/gm)].map((m) => m[1]);
-  assert.deepEqual(heads, ["0.2.5", "0.2.4", "0.2.3", "0.2.2", "0.2.1", "0.2.0", "0.1.1", "0.1.0"]);
+  assert.deepEqual(heads, ["0.2.6", "0.2.5", "0.2.4", "0.2.3", "0.2.2", "0.2.1", "0.2.0", "0.1.1", "0.1.0"]);
   for (const v of heads) {
     const notes: string = notesFor(changelog, v);
     assert.ok(notes && notes.length > 200, `notes for ${v}`);
     assert.doesNotMatch(notes, /^## \[/m, "one version's notes only");
     assert.doesNotMatch(notes, /^\[\d/m, "no link list");
-    assert.match(dateFor(changelog, v), /^2026-11-\d\d$/);
+    assert.match(dateFor(changelog, v), /^2026-1[12]-\d\d$/);
   }
   // 0.1.2 was never published: no section, but the changelog says what happened to it
   assert.equal(notesFor(changelog, "0.1.2"), undefined);

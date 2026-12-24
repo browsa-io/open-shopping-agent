@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";
 import adapter, {
-  amazonCheckoutState, asinFromUrl, isAmazonErrorPage, parseAmazonCart, parseAmazonProduct, parseAmazonReview, parseAmazonSearch,
+  amazonCheckoutState, asinFromUrl, isAmazonAgentNotice, isAmazonErrorPage, parseAmazonCart, parseAmazonProduct, parseAmazonReview, parseAmazonSearch,
 } from "../../src/stores/amazon.js";
 import {
   approvalMatches, jsonAfter, normOption, optionWarnings, parseDeliveryDate, parseHtml, pickVariant, qs, qsa, textOf,
@@ -200,4 +200,9 @@ test("product: a buy box that sells only used is read as used, with its price", 
   assert.equal(p.usedCondition, "Used: Like New");
   assert.equal(p.price?.cents, 14155);
   assert.equal(p.canAddToCart, true);
+});
+
+test("the 2026-12-24 agent notice is told apart from a cart page", () => {
+  assert.equal(isAmazonAgentNotice("Continued access by an unauthorized AI agent violates Amazon's Conditions of Use, to which our customers have agreed. Continue"), true);
+  assert.equal(isAmazonAgentNotice("Shopping Cart Your Amazon Cart is empty"), false);
 });
